@@ -120,8 +120,8 @@ spec:
         - "host.lima.internal"
       containers:
       - name: agent
-        # image tag is updated by CI: registry.local:5000/agent@sha256:93983a4499e0024e55b004cef9af94ef734c5627df9030c8bfeb790be4835f71
-        image: registry.local:5000/agent@sha256:93983a4499e0024e55b004cef9af94ef734c5627df9030c8bfeb790be4835f71
+        # image tag is updated by CI: registry.local:5000/agent@sha256:f1f30242ee0affa23749624b8a02cb72ba8e95d5dc71f94b44532146c7482cd3
+        image: registry.local:5000/agent@sha256:f1f30242ee0affa23749624b8a02cb72ba8e95d5dc71f94b44532146c7482cd3
         imagePullPolicy: Always
         securityContext:
           runAsNonRoot: true
