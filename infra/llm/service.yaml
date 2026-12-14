@@ -1,0 +1,30 @@
+# LLM server on the M4 Mac mini (not the k3s host): llama.cpp llama-server,
+# OpenAI-compatible API, at a reserved LAN address. Pods can't resolve .local names,
+# so this Service has no selector and the EndpointSlice points it at the M4.
+# Apps call: http://llm.apps.svc.cluster.local:9931/v1
+apiVersion: v1
+kind: Service
+metadata:
+  name: llm
+  namespace: apps
+spec:
+  ports:
+    - name: http
+      protocol: TCP
+      port: 9931
+      targetPort: 9931
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: llm-m4
+  namespace: apps
+  labels:
+    kubernetes.io/service-name: llm
+addressType: IPv4
+ports:
+  - name: http
+    protocol: TCP
+    port: 9931
+endpoints:
+  - addresses: ["192.168.1.35"]
