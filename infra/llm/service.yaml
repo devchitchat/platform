@@ -27,4 +27,4 @@ ports:
     protocol: TCP
     port: 9931
 endpoints:
-  - addresses: ["192.168.1.35"]
+  - addresses: ["192.168.1.34"]
